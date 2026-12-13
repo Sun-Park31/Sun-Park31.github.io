@@ -80,13 +80,14 @@
       <li>완성 <span>- 포트폴리오 공개</span></li>
     </ol>
     <p><a href="https://github.com/Sun-Park31/secure-infra-lab">코드 저장소 secure-infra-lab →</a><br>
-    <a href="https://github.com/Sun-Park31/secure-infra-lab/blob/main/PLAN.md">프로젝트 계획서 →</a></p>
+  <a href="https://github.com/Sun-Park31/secure-infra-lab/blob/main/PLAN.md">프로젝트 계획서 →</a></p>
   </section>
 
   <section>
-    <h2>Lab <span class="badge">구축 중</span></h2>
+    <h2>Lab <span class="badge">1주차 완료</span></h2>
     <p>Vagrant와 VirtualBox로 <strong>공격용 VM(Kali)</strong>과 <strong>공격 대상 서버(Ubuntu 24.04)</strong>를
-      외부 인터넷과 분리된 네트워크에 구성합니다. 랩 전체는 <code>vagrant up</code> 한 번으로 다시 만들 수 있게 합니다.</p>
+      외부 인터넷과 분리된 네트워크에 구성했습니다. 랩 전체는 <code>vagrant up</code> 한 번으로 다시 만들 수 있습니다.</p>
+    <p>공격 대상 서버는 방화벽(ufw)으로 <strong>나가는 통신을 기본 차단</strong>해, 침투당하더라도 외부로 연결을 맺거나 데이터를 빼내기 어렵게 했습니다.</p>
     <pre class="diagram">
   [ 공격용 VM · Kali ]  ──공격──▶  [ 공격 대상 · Ubuntu 24.04 ]
             │                                │
@@ -99,9 +100,25 @@
   </section>
 
   <section>
-    <h2>AI Troubleshooting Log <span class="badge">곧 공개</span></h2>
+    <h2>AI Troubleshooting Log</h2>
     <p>AI가 틀린 순간을 어떻게 알아차리고, 원인을 찾고, 해결했는지 기록합니다. 매주 2건 이상 쌓입니다.</p>
-    <p class="muted">각 기록은 AI의 답 → 틀린 지점 → 알아차린 근거 → 원인 분석 → 해결 과정 → 배운 점 순서로 작성합니다.</p>
+
+    <div class="card">
+      <span class="muted">2026-12-14 · 1주차</span><br>
+      <strong>Kali VM의 격리망 카드에 IP가 붙지 않음</strong>
+      <p class="muted">AI는 Vagrant 설정만으로 IP가 붙는다고 가정했지만, Kali는 NetworkManager가 네트워크를 관리하고 있었습니다.
+        라우팅 테이블과 NetworkManager 로그로 원인을 추적해 nmcli 설정을 프로비저닝에 넣어 해결했습니다.</p>
+      <a href="https://github.com/Sun-Park31/secure-infra-lab/blob/main/logs/2026-12-14-kali-eth1-no-ip.md">로그 전문 보기 →</a>
+    </div>
+
+    <div class="card">
+      <span class="muted">2026-12-13 · 1주차</span><br>
+      <strong>.gitignore가 로그 폴더를 통째로 막고 있었음</strong>
+      <p class="muted">AI가 만든 .gitignore를 과제 규칙 문서와 대조하다가, 문제 해결 로그를 넣을 폴더가 차단돼 있는 것을 발견했습니다.</p>
+      <a href="https://github.com/Sun-Park31/secure-infra-lab/blob/main/logs/2026-12-13-gitignore-blocks-logs-folder.md">로그 전문 보기 →</a>
+    </div>
+
+    <p><a href="https://github.com/Sun-Park31/secure-infra-lab/tree/main/logs">전체 로그 목록 →</a></p>
   </section>
 
   <section>
