@@ -3,28 +3,32 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="박경선 | 인프라를 아는 보안 인력 - Blue Team Quest 포트폴리오">
+  <meta name="description" content="Blue Team Quest - 내가 만든 웹앱을 직접 공격하고, 그 공격을 탐지하고 막는 보안 시스템을 처음부터 만드는 프로젝트">
   <!-- GitHub Pages는 응답 헤더를 직접 못 바꾸므로 meta로 보안 정책 적용 -->
   <!-- script-src 'none': 이 페이지에서는 JS가 실행되지 않음. 나중에 JS를 넣으면 이 줄을 수정할 것 -->
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'none'; base-uri 'self'; form-action 'none'">
   <meta name="referrer" content="no-referrer">
-  <title>박경선 | Infra & Security</title>
+  <title>Blue Team Quest | 박경선</title>
   <style>
     :root { --bg:#0f1419; --fg:#e6e6e6; --muted:#9aa4ad; --accent:#4fc3f7; --warn:#ff8a65; --card:#1a2129; --line:#2a333d; }
     * { box-sizing:border-box; }
     body { margin:0; background:var(--bg); color:var(--fg); font-family:-apple-system, "Segoe UI", "Malgun Gothic", sans-serif; line-height:1.7; }
     main { max-width:760px; margin:0 auto; padding:56px 20px 80px; }
-    header h1 { margin:0; font-size:2rem; }
-    header .role { color:var(--accent); font-weight:600; margin:4px 0 16px; }
-    header .tagline { font-size:1.1rem; }
+    header .kicker { color:var(--muted); font-size:.82rem; letter-spacing:.08em; text-transform:uppercase; margin:0 0 8px; }
+    header h1 { margin:0; font-size:2.1rem; }
+    header .tagline { font-size:1.1rem; margin:10px 0 12px; }
+    header .meta { margin:0; }
     section { margin-top:48px; }
     h2 { font-size:1.15rem; border-left:3px solid var(--accent); padding-left:10px; }
     .card { background:var(--card); border:1px solid var(--line); border-radius:8px; padding:16px 20px; margin:12px 0; }
     .muted { color:var(--muted); font-size:.92rem; }
     .badge { display:inline-block; font-size:.78rem; padding:1px 8px; border-radius:10px; border:1px solid var(--accent); color:var(--accent); margin-left:6px; vertical-align:middle; }
     ol.roadmap { padding-left:20px; }
-    ol.roadmap li span { color:var(--muted); font-size:.88rem; }
+    ol.roadmap li { margin:3px 0; }
+    ol.roadmap li span.sub { color:var(--muted); font-size:.88rem; }
+    ol.roadmap li span.done { color:var(--muted); font-size:.82rem; font-weight:600; margin-left:4px; }
     ol.roadmap li.now { color:var(--accent); font-weight:600; }
+    ol.roadmap li.now span.sub { color:var(--accent); }
     ul.plain { padding-left:20px; }
     a { color:var(--accent); }
     code { background:#0b0f13; padding:2px 6px; border-radius:4px; }
@@ -36,51 +40,37 @@
 <main>
 
   <header>
-    <h1>박경선</h1>
-    <p class="role">Infra &amp; Security</p>
-    <p class="tagline">"왜 그런지" 납득될 때까지 파고듭니다.<br>
-      직접 세워 본 인프라 위에서, 어디가 뚫릴지를 고민하는 보안 인력을 목표로 합니다.</p>
+    <p class="kicker">보안 프로젝트</p>
+    <h1>Blue Team Quest</h1>
+    <p class="tagline">내가 만든 웹앱을 직접 공격하고, 그 공격을 탐지하고 막는 보안 시스템을 처음부터 만듭니다.</p>
+    <p class="muted meta">2026.12 - 2027.03 · 13주 · 현재 4주차 (SIEM 설계)
+      &nbsp;·&nbsp; by <a href="https://github.com/Sun-Park31">박경선</a></p>
   </header>
 
   <section>
-    <h2>About</h2>
-    <p>인프라 교육 과정과 수강생 팀 프로젝트를 통해 실제 인프라를 직접 다뤄 봤습니다.
-      팀에서는 <strong>IP 설계와 네트워크</strong>를 맡아 서버망 구성, 리버스 프록시를 통한 <strong>HTTPS 적용</strong>,
-      쿠버네티스 클러스터 운영을 직접 경험했습니다.</p>
-    <p>저는 <strong>목표와 계획을 먼저 세우고 움직이는 편</strong>입니다.
-      이 프로젝트도 13주 로드맵을 놓고, 지금 단계에서 무엇을 결정해야 하고 무엇은 나중으로 미뤄도 되는지부터 정리한 뒤 시작했습니다.</p>
-    <p>그리고 <strong>"일단 되니까"에서 멈추지 않습니다.</strong>
-      Vagrant와 k3d는 무엇이 다른지, VM과 컨테이너의 격리는 어떻게 다른지처럼, 하나를 배우면 그 옆과 아래까지 확인해야 직성이 풀립니다.
-      가끔은 너무 멀리까지 가지만, 그렇게 쌓인 이해가 문제가 생겼을 때 원인을 찾아내는 힘이 된다고 믿습니다.</p>
-  </section>
-
-  <section>
-    <h2>Why Security</h2>
+    <h2>프로젝트 개요</h2>
     <div class="card">
       <p>공격자는 구멍 하나만 찾으면 되지만, 방어자는 모든 구멍을 알아야 합니다.
-        그리고 그 구멍은 대개 <strong>"분리했다고 믿은 곳"</strong>, <strong>"확인했다고 생각한 곳"</strong>에 있습니다.</p>
+        그리고 그 구멍은 대개 <strong>"분리했다고 믿은 곳", "확인했다고 생각한 곳"</strong>에 있습니다.</p>
       <p>그래서 저는 믿기보다 확인하는 쪽을 택합니다.
         AI가 준 답도, 제가 만든 설정도 직접 검증하고, 틀렸다면 왜 틀렸는지까지 기록합니다.</p>
-      <p>보안은 사고가 난 뒤 드는 비용이 아니라 사고가 나지 않게 하는 투자입니다.
-        그 투자가 제대로 작동하고 있는지 <strong>증명하는 것까지</strong>가 보안 담당자의 일이라고 생각합니다.</p>
-      <p class="muted">그래서 이 프로젝트에서는 공격 대상을 직접 만들고, 직접 공격하고, 직접 탐지합니다.</p>
+      <p class="muted">이 프로젝트에서는 공격 대상을 <strong>직접 만들고, 직접 공격하고, 직접 탐지</strong>합니다.
+        각 단계의 결과물이 다음 단계의 재료가 되도록 연결합니다.</p>
     </div>
   </section>
 
   <section>
-    <h2>Blue Team Quest</h2>
-    <p>13주 동안 내가 만든 웹앱을 직접 공격하고, 그 공격을 탐지하고 막는 보안 시스템을 AI와 함께 만드는 프로젝트입니다.
-      <span class="muted">(2026.12 - 2027.03)</span></p>
+    <h2>로드맵</h2>
     <ol class="roadmap">
-      <li class="now">준비 <span>- 격리된 실습 랩, GitHub</span> ← 완료</li>
-      <li>공격 대상 웹앱 <span>- 의도한 취약점을 넣은 웹앱과 공격</span></li>
-      <li>직접 만드는 SIEM <span>- 수집 에이전트 → 수집 서버 → 탐지 룰 → 대시보드</span></li>
-      <li>ML 이상 탐지 <span>- 룰로 못 잡는 패턴 탐지, SIEM 연결</span></li>
-      <li>직접 만드는 SOAR <span>- 플레이북, 자동 대응, 케이스 관리</span></li>
-      <li>완성 <span>- 포트폴리오 공개</span></li>
+      <li>준비 <span class="sub">- 격리된 실습 랩, GitHub</span> <span class="done">✓ 완료</span></li>
+      <li>공격 대상 웹앱 <span class="sub">- 의도한 취약점 5개와 자동 공격</span> <span class="done">✓ 완료</span></li>
+      <li class="now">직접 만드는 SIEM <span class="sub">- 로그 수집 → 정규화 → 탐지 룰 → 저장 → 조회</span> ← 설계 중</li>
+      <li>ML 이상 탐지 <span class="sub">- 룰로 못 잡는 패턴 탐지, SIEM 연결</span></li>
+      <li>직접 만드는 SOAR <span class="sub">- 플레이북, 자동 대응, 케이스 관리</span></li>
+      <li>완성 <span class="sub">- 포트폴리오 공개</span></li>
     </ol>
     <p><a href="https://github.com/Sun-Park31/secure-infra-lab">코드 저장소 secure-infra-lab →</a><br>
-  <a href="https://github.com/Sun-Park31/secure-infra-lab/blob/main/PLAN.md">프로젝트 계획서 →</a></p>
+       <a href="https://github.com/Sun-Park31/secure-infra-lab/blob/main/PLAN.md">프로젝트 계획서 →</a></p>
   </section>
 
   <section>
@@ -89,7 +79,7 @@
 
     <div class="card">
       <strong>공격 대상 웹앱 + 취약점 5개</strong>
-      <p class="muted">PHP·MariaDB·Apache로 만든 의도적 취약 웹앱. 약한 로그인·SQL 인젝션·저장형 XSS·파일 업로드·디렉터리 노출을 
+      <p class="muted">PHP·MariaDB·Apache로 만든 의도적 취약 웹앱. 약한 로그인·SQL 인젝션·저장형 XSS·디렉터리 노출·파일 업로드를
         취약/안전 모드로 전환하며 비교. OWASP Top 10(2025) 기준 점검.</p>
       <a href="https://github.com/Sun-Park31/secure-infra-lab/blob/main/docs/VULNERABILITIES.md">취약점 목록 →</a>
     </div>
@@ -98,7 +88,7 @@
       <strong>자동 공격 스크립트</strong>
       <p class="muted">5개 취약점을 순서대로 공격하고 플래그를 수집. 취약/안전 모드에서
        공격 성공·차단을 자동으로 비교.</p>
-     <a href="https://github.com/Sun-Park31/secure-infra-lab/blob/main/attacks/attack.sh">attack.sh →</a>
+      <a href="https://github.com/Sun-Park31/secure-infra-lab/blob/main/attacks/attack.sh">attack.sh →</a>
     </div>
 
     <div class="card">
@@ -128,7 +118,7 @@
 
   <section>
     <h2>AI Troubleshooting Log <span class="badge">쌓는 중</span></h2>
-    <p>AI가 틀린 순간을 어떻게 알아차리고, 원인을 찾고, 해결했는지 기록합니다. 매주 2건 이상 쌓입니다.</p>
+    <p>AI가 틀린 순간을 어떻게 알아차리고, 원인을 찾고, 해결했는지 기록합니다. <strong>주 2건 이상</strong>을 원칙으로 합니다.</p>
 
     <div class="card">
      <span class="muted">2026-12-28 · 3주차</span><br>
@@ -143,7 +133,7 @@
       <p class="muted">AI가 짠 공격 스크립트에서 무차별 대입이 admin을 잠가, 안전 모드에서 뒤따르는 공격들이 로그인하지 못했습니다. 코드 검토 중 발견해 세션용 공격은 다른 계정을 쓰도록 수정했습니다.</p>
       <a href="https://github.com/Sun-Park31/secure-infra-lab/blob/main/logs/2026-12-27-attack-script-lockout-blocks-later-steps.md">로그 전문 보기 →</a>
     </div>
-    
+
     <div class="card">
       <span class="muted">2026-12-24 · 2주차</span><br>
       <strong>CREATE TABLE IF NOT EXISTS가 스키마 변경을 반영하지 못함</strong>
@@ -179,14 +169,11 @@
   </section>
 
   <section>
-    <h2>More</h2>
-    <p><a href="https://github.com/Sun-Park31/Lab">Lab</a> <span class="muted">- 프로젝트 &amp; 트러블슈팅</span><br>
-      <a href="https://github.com/Sun-Park31/Study">Study</a> <span class="muted">- 학습 정리노트 &amp; 자격증 취득 기록</span></p>
-  </section>
-
-  <section>
-    <h2>Contact</h2>
-    <p>GitHub: <a href="https://github.com/Sun-Park31">Sun-Park31</a></p>
+    <h2>만든 사람</h2>
+    <p><strong>박경선</strong> — 직접 세워 본 인프라 위에서, 어디가 뚫릴지를 고민하는 보안 인력을 목표로 합니다.</p>
+    <p class="muted">GitHub <a href="https://github.com/Sun-Park31">Sun-Park31</a>
+      &nbsp;·&nbsp; <a href="https://github.com/Sun-Park31/Lab">Lab</a> (프로젝트 &amp; 트러블슈팅)
+      &nbsp;·&nbsp; <a href="https://github.com/Sun-Park31/Study">Study</a> (학습 정리 &amp; 자격증)</p>
   </section>
 
   <footer>
