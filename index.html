@@ -97,6 +97,13 @@
        의도한 취약점 외에 평문 비밀번호·CSRF 등 추가 이슈도 식별.</p>
       <a href="https://github.com/Sun-Park31/secure-infra-lab/blob/main/docs/OWASP-2025-CHECKLIST.md">점검표 →</a>
     </div>
+
+    <div class="card">
+      <strong>눈빛(Nunbit) — 직접 만드는 SIEM 설계</strong>
+      <p class="muted">Wazuh 구조를 참고해 수집 → 정규화 → 탐지 → 저장 → 조회 5단계 파이프라인을 설계.
+       2~3주차에 심은 5개 공격을 역으로 탐지하는 룰과 SQLite 기반 저장 구조를 정의.</p>
+      <a href="https://github.com/Sun-Park31/secure-infra-lab/blob/main/docs/SIEM-DESIGN.md">설계서 보기 →</a>
+    </div>
   </section>
 
   <section>
@@ -134,6 +141,8 @@
       <a href="https://github.com/Sun-Park31/secure-infra-lab/blob/main/logs/2026-12-27-attack-script-lockout-blocks-later-steps.md">로그 전문 보기 →</a>
     </div>
 
+    <!-- 노출 정책: 진행 중에는 최신 2건만 보여주고, 과거 로그는 보존용으로 주석 처리. 전체는 아래 "전체 로그 목록" 링크로 접근. 프로젝트 종료 후 원하는 것만 선별 노출 예정 -->
+    <!--
     <div class="card">
       <span class="muted">2026-12-24 · 2주차</span><br>
       <strong>CREATE TABLE IF NOT EXISTS가 스키마 변경을 반영하지 못함</strong>
@@ -155,8 +164,17 @@
       <p class="muted">AI가 만든 .gitignore를 과제 규칙 문서와 대조하다가, 문제 해결 로그를 넣을 폴더가 차단돼 있는 것을 발견했습니다.</p>
       <a href="https://github.com/Sun-Park31/secure-infra-lab/blob/main/logs/2026-12-13-gitignore-blocks-logs-folder.md">로그 전문 보기 →</a>
     </div>
+    -->
 
     <p><a href="https://github.com/Sun-Park31/secure-infra-lab/tree/main/logs">전체 로그 목록 →</a></p>
+  </section>
+
+  <section>
+    <h2>1단계 회고</h2>
+    <p>쉬운 취약점 5개짜리 작은 랩이었지만, 그래서 더 선명하게 보였습니다 —
+      <strong>공격자는 구멍 하나만 찾으면 되고, 방어자는 그 전부를 막아야 한다.</strong>
+      1단계에서 가장 크게 남은 감각을 글로 정리했습니다.</p>
+    <p><a href="https://github.com/Sun-Park31/secure-infra-lab/blob/main/docs/PHASE1-RETROSPECTIVE.md">1단계 회고 전문 보기 →</a></p>
   </section>
 
   <section>
